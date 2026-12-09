@@ -1,0 +1,4 @@
+torch>=2.2
+xgboost>=2.0
+tensorflow>=2.16
+statsmodels>=0.14
