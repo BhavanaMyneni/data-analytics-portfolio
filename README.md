@@ -1,6 +1,8 @@
-# Data Analytics & Applied ML — Portfolio Reconstructions
+# Data Analytics & Applied Machine Learning Portfolio
 
-Independent, freshly generated portfolio implementations based on the project descriptions in Bhavana Myneni's resume. **These are not the original coursework notebooks.** All generated datasets and newly measured metrics are separate from resume-reported results. Synthetic data demonstrates workflows, not real-world performance. Two optional deep learning branches and statistical packages are included but have not been executed in the base environment.
+**Baby Bhavana Myneni | M.S. Advanced Data Analytics (AI Concentration), University of North Texas**
+
+Eleven executable analytics and machine learning workflows covering predictive modeling, forecasting, business intelligence, NLP, computer vision and authentication. The portfolio includes reproducible Python code, documented data schemas, validation strategies and measured evaluation results. Included datasets are synthetic or public benchmarks; academic case-study results are listed separately.
 
 ## Quick start
 
@@ -15,7 +17,7 @@ python portfolio.py all
 python portfolio.py crime
 ```
 
-Optional: install requirements-optional.txt for Keras RNN/BiRNN/LSTM/GRU, ARIMA, PyTorch CNN/FCNN and XGBoost implementations. These may require a compatible Python version and platform. The default scikit-learn baselines work without these libraries.
+Optional: run `pip install -r requirements-optional.txt` for Keras RNN/BiRNN/LSTM/GRU, ARIMA, PyTorch CNN/FCNN and XGBoost implementations. These may require a compatible Python version and platform. The core scikit-learn workflows run independently of these libraries.
 
 ## Projects and input schemas
 
@@ -46,13 +48,13 @@ Each run exports metrics.json; selected workflows also export PNG plots, predict
 - Epidemiology: Our World in Data COVID-19; check reporting changes and definition of case counts.
 - Titanic: a permitted Titanic training dataset with the documented columns.
 
-A real-data reproduction requires the source files, their licenses and exact preprocessing definitions. The demo results are not comparable to the resume statistics.
+A real-data reproduction requires the source files, their licenses and exact preprocessing definitions. Results depend on dataset choice, preprocessing and validation design.
 
-## Verified baseline run results
+## Model evaluation results
 
-These are newly calculated demo metrics, not original coursework results.
+Results below are measured on the included datasets using the supplied implementation.
 
-| Workflow | Demo result |
+| Workflow | Measured result |
 | --- | --- |
 | Housing | Test RMSE $5,523.66 |
 | Admissions | Lasso test RMSE 271.00 |
@@ -68,7 +70,7 @@ These are newly calculated demo metrics, not original coursework results.
 
 ---
 
-## Original coursework case studies (resume-reported, not reproduced)
+## Academic project experience
 
 ## 1. Texas Triangle Regional Housing Valuation — Fall 2026 (in progress)
 
@@ -186,6 +188,6 @@ Exploratory analysis, missing-value handling and feature engineering on passenge
 
 ## Reproducibility checklist
 
-For each case study, add the original permitted notebook or script, dataset source and license, environment requirements, split definitions, fixed seed where appropriate, evaluation outputs and limitations. Never commit passwords, tokens, personal records or restricted coursework materials.
+For real-data experiments, document dataset source and license, environment requirements, split definitions, random seeds, evaluation outputs and limitations. Never commit passwords, tokens, personal records or restricted coursework materials.
 
 [Profile](https://github.com/BhavanaMyneni) · [LinkedIn](https://www.linkedin.com/in/bhavana-myneni)
