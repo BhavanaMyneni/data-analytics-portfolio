@@ -1,8 +1,74 @@
-# Data Analytics & Applied ML Portfolio
+# Data Analytics & Applied ML — Portfolio Reconstructions
 
-**Baby Bhavana Myneni | M.S. Advanced Data Analytics (AI concentration), University of North Texas**
+Independent, freshly generated portfolio implementations based on the project descriptions in Bhavana Myneni's resume. **These are not the original coursework notebooks.** All generated datasets and newly measured metrics are separate from resume-reported results. Synthetic data demonstrates workflows, not real-world performance. Two optional deep learning branches and statistical packages are included but have not been executed in the base environment.
 
-This repository documents academic projects and their resume-reported results. It is a case-study collection, not a source-code reproduction: original notebooks, datasets and dashboard exports have not yet been included. Model metrics are reported from the coursework, not independently rerun here.
+## Quick start
+
+Python 3.10–3.12 recommended.
+
+```bash
+python -m venv .venv
+# Windows: .venv\Scripts\activate
+# macOS / Linux: source .venv/bin/activate
+pip install -r requirements.txt
+python portfolio.py all
+python portfolio.py crime
+```
+
+Optional: install requirements-optional.txt for Keras RNN/BiRNN/LSTM/GRU, ARIMA, PyTorch CNN/FCNN and XGBoost implementations. These may require a compatible Python version and platform. The default scikit-learn baselines work without these libraries.
+
+## Projects and input schemas
+
+All commands use deterministic synthetic data except public scikit-learn benchmark datasets. Pass `--csv path/to/file.csv` for listed CSV-capable projects; input files must follow each schema. Set `--output path` to customize outputs. No external dataset downloads or credentials are necessary.
+
+| Project argument | Implementation | Optional CSV columns |
+| --- | --- | --- |
+| housing | Monthly panel, log ZHVI, price/rent, absorption, lags, Ridge, chronological holdouts | date, metro, zhvi, rent, inventory, sales; spans 2018–2026 |
+| admissions | Median imputation, standardized OLS/Ridge/Lasso, PCA regression | enrollment + numeric predictors |
+| crime | Seasonal naive, Ridge time-series CV, RF; optional Keras sequence models and ARIMA | date, count; complete consecutive weekly series |
+| donor | Logistic/RF/KNN propensity, RF conditional gift model, expected profit selection | donated (0/1), gift (0 for non-donors), numeric predictors |
+| mta | SQL deduplication, monthly aggregation, YTD window, Tableau-ready export | date, mode, kpi, actual, target |
+| fake-news | TF-IDF unigram/bigram, NB and logistic classifiers | text, label (binary 0/1) |
+| chronic | Imputation, scaling, optional PyTorch FCNN and tested MLP fallback | label + numeric predictors |
+| deep-learning | Public digits CNN (optional)/MLP; character n-gram classification | Built-in data only |
+| applied-ml | Public wine RF/KMeans, optional XGBoost; synthetic epidemiology | Built-in data only |
+| titanic | Categorical encoding, imputation, logistic and RF | Sex, Pclass, Age, Fare, Survived |
+| payment | Simulated embedding matching and one-time code replay/attempt protection | Built-in mock embeddings only |
+
+Each run exports metrics.json; selected workflows also export PNG plots, predictions or SQL/CSV. The base run was executed successfully with Python, NumPy, pandas, scikit-learn and Matplotlib. Optional neural network branches were not tested here. Run with real source data only after checking schemas, permissions and leakage. Do not use synthetic labels for medical, lending, misinformation or biometric decisions. The payment flow uses mock embeddings and local OTP logic, not actual face recognition, Django deployment or payments.
+
+## Public data candidates for future reproduction
+
+- Housing: Zillow Research ZHVI and ZORI; align metro IDs and monthly reporting.
+- Crime: Chicago Data Portal incident records; aggregate dates into consecutive weekly counts.
+- MTA: public MTA KPI records; normalize units before aggregation.
+- Chronic disease: CDC Chronic Disease Indicators; select a justified target.
+- Epidemiology: Our World in Data COVID-19; check reporting changes and definition of case counts.
+- Titanic: a permitted Titanic training dataset with the documented columns.
+
+A real-data reproduction requires the source files, their licenses and exact preprocessing definitions. The demo results are not comparable to the resume statistics.
+
+## Verified baseline run results
+
+These are newly calculated demo metrics, not original coursework results.
+
+| Workflow | Demo result |
+| --- | --- |
+| Housing | Test RMSE $5,523.66 |
+| Admissions | Lasso test RMSE 271.00 |
+| Crime | Ridge rolling test RMSE 221.78 |
+| Donor | Logistic test AUC 0.8227 |
+| MTA | 346 input rows cleaned to 336 monthly rows |
+| Fake news | Synthetic cue classification F1 1.0; not indicative of real misinformation detection |
+| Chronic | MLP test accuracy 88.33% |
+| Deep learning | Digits MLP test accuracy 98.22% |
+| Applied ML | Public wine RF test accuracy 100% on small holdout |
+| Titanic | Logistic test accuracy 73.09% |
+| Payment | Mock match, impostor rejection and OTP replay checks passed |
+
+---
+
+## Original coursework case studies (resume-reported, not reproduced)
 
 ## 1. Texas Triangle Regional Housing Valuation — Fall 2026 (in progress)
 
